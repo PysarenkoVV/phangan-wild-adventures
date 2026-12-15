@@ -107,7 +107,7 @@
 
     $("#pdfLink").href = `assets/downloads/Phangan_Wild_Adventures_${lang.toUpperCase()}.pdf`;
     $("#credits").innerHTML = `<p>${L.creditsLead}</p>` + (window.CREDITS || []).map((c) => `<p>${lang === "ru" ? c.cap_ru : c.cap_en} — ${c.author}, ${c.license}. <a href="${c.url}" target="_blank" rel="noopener">Wikimedia Commons</a></p>`).join("");
-    observe();
+    observe(); if (window.sizeGallery) sizeGallery();
   }
 
   // drawer
@@ -163,11 +163,19 @@
   document.addEventListener("mouseover", (e) => { const t = e.target.closest("[data-r]"); $$("[data-r]").forEach((x) => x.classList.toggle("on", !!t && x.dataset.r === t.dataset.r)); });
   // nav becomes solid after hero
   new IntersectionObserver(([e]) => $("#nav").classList.toggle("solid", !e.isIntersecting), { threshold: 0.15 }).observe($("#hero"));
-  // drag-to-scroll gallery strip (desktop)
-  const st = $("#strip"); let down = false, sx = 0, sl = 0;
-  st.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; sx = e.clientX; sl = st.scrollLeft; st.style.scrollSnapType = "none"; });
-  addEventListener("pointerup", () => { down = false; st.style.scrollSnapType = ""; });
-  st.addEventListener("pointermove", (e) => { if (down) st.scrollLeft = sl - (e.clientX - sx); });
+  // pinned horizontal gallery: vertical scroll drives the strip sideways
+  const gal = $("#gallery"), trk = $("#strip"), bar = $("#stripBar"); let gDist = 0, gTick = 0;
+  function sizeGallery() {
+    gDist = Math.max(0, trk.scrollWidth - innerWidth);
+    gal.style.height = `${gDist + innerHeight}px`; moveGallery();
+  }
+  function moveGallery() {
+    gTick = 0; const p = gDist ? Math.min(1, Math.max(0, (scrollY - gal.offsetTop) / gDist)) : 0;
+    trk.style.transform = `translate3d(${-p * gDist}px,0,0)`; bar.style.transform = `scaleX(${p})`;
+  }
+  addEventListener("scroll", () => { if (!gTick) gTick = requestAnimationFrame(moveGallery); }, { passive: true });
+  addEventListener("resize", sizeGallery);
+  window.sizeGallery = sizeGallery;
 
   // ---------- lightbox ----------
   let lbList = [], lbI = 0;
@@ -216,7 +224,6 @@
     addEventListener("wheel", (e) => {
       if (e.ctrlKey || document.body.classList.contains("locked") || $("#lb").classList.contains("open")) return;
       if (e.target.closest(".drawer-panel, .menu")) return;
-      if (e.target.closest(".strip-track") && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       e.preventDefault(); tween = null;
       if (!raf) { cur = scrollY; target = scrollY; }
       const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
@@ -226,6 +233,6 @@
     addEventListener("scroll", () => { if (!raf) { cur = target = scrollY; } }, { passive: true });
   }
 
-  render();
+  render(); sizeGallery(); addEventListener("load", sizeGallery);
   const m = location.hash.match(/^#route-(\d\d)$/); if (m && L.routes[m[1]].facts) openRoute(m[1]);
 })();
