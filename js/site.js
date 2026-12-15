@@ -37,6 +37,7 @@
     document.documentElement.lang = lang;
     $$(".lang span").forEach((s) => s.classList.toggle("on", s.dataset.l === lang));
     const T = {
+      bookBtn: lang === "ru" ? "Забронировать через агента" : "Book via your travel agent",
       nav: U.nav, hero: { ...U.hero, sub: L.coverSub },
       about: { kicker: L.conceptKicker, title: L.conceptTitle.replace("<br>", " "), lead: L.conceptLead, quote: L.conceptQuote },
       choose: { kicker: L.chooseKicker, title: L.chooseTitle }, routes: U.routes, map: { kicker: L.mapKicker, title: L.mapTitle.replace("<br>", " "), note: L.mapNote },
@@ -64,9 +65,9 @@
       const r = R[n], f = r.facts, soon = n === "06", dev = n === "04";
       const chips = `<span class="chip ${r.cat}">${CAT[r.cat]}</span>${dev ? `<span class="chip warn">${L.status.dev}</span>` : ""}${soon ? `<span class="chip soon">Coming soon</span>` : ""}`;
       const facts = f ? `<div class="facts"><div><span>${L.labels.duration}</span>${f.duration.split(" · ")[0]}</div><div><span>${L.labels.distance}</span>${f.distance}</div><div class="${r.cat}"><span>${L.labels.difficulty}</span>${dots(f.difficulty)}</div><div><span>${L.labels.price}</span>${f.price}</div></div>` : `<p class="note" style="margin:24px 0 32px">${r.note}</p>`;
-      const side = (r.inset || []).map((p) => `<figure class="shell reveal"><div class="core"><img src="${IMG(p, true)}" alt="${cap(p)}" loading="lazy"></div></figure>`).join("");
+      const side = (r.inset || []).map((p) => `<figure class="shell reveal" data-zoom data-key="${p}"><div class="core"><img src="${IMG(p, true)}" alt="${cap(p)}" loading="lazy"></div></figure>`).join("");
       return `<article class="chapter" id="route-${n}">
-        <div class="chapter-media"><img src="${IMG(r.hero)}" alt="${r.heroCap}" loading="lazy"></div><div class="chapter-shade"></div>
+        <div class="chapter-media" data-zoom data-key="${r.hero}"><img src="${IMG(r.hero)}" alt="${r.heroCap}" loading="lazy"></div><div class="chapter-shade"></div>
         <div class="chapter-inner"><div>
           <div class="chapter-num reveal" aria-hidden="true">${n}</div>
           <div class="chips reveal">${chips}</div>
@@ -90,8 +91,8 @@
     });
 
     // gallery strip
-    const stripKeys = ["than-sadet/ts-cascade", "bottle-beach/bottle-wide", "phaeng-domsila/domsila-view", "bamboo-wai-nam/haad-tien-bay", "than-sadet/ts-tree", "paradise-waterfall/chaloklum-aerial-cove", "bottle-beach/bottle-longtail", "than-sadet/ts-beach-headland", "phaeng-domsila/phaeng-stream", "general/viewpoint-coast", "jungle-viewpoint/khaora-trail", "paradise-waterfall/chaloklum-boats"];
-    $("#strip").innerHTML = stripKeys.map((k, i) => `<figure class="${i % 3 === 0 ? "w" : "n"} reveal"><div class="shell"><div class="core"><img src="${IMG(k, true)}" alt="${cap(k)}" loading="lazy"></div></div><figcaption>${cap(k)}</figcaption></figure>`).join("");
+    const stripKeys = ["paradise-waterfall/pw-pool", "bamboo-wai-nam/hy-rock-view", "than-sadet/ts-cascade", "phaeng-domsila/ds-panorama", "bottle-beach/bottle-wide", "paradise-waterfall/pw-fall", "bamboo-wai-nam/hy-rock-drone", "than-sadet/ts-tree", "bamboo-wai-nam/hy-bamboo", "than-sadet/ts-beach-headland", "paradise-waterfall/pw-red", "bamboo-wai-nam/hy-aerial-rocks", "phaeng-domsila/phaeng-flow", "jungle-viewpoint/khaora-trail"];
+    $("#strip").innerHTML = stripKeys.map((k, i) => `<figure class="${i % 3 === 0 ? "w" : "n"} reveal" data-zoom data-key="${k}"><div class="shell"><div class="core"><img src="${IMG(k, true)}" alt="${cap(k)}" loading="lazy"></div></div><figcaption>${cap(k)}</figcaption></figure>`).join("");
 
     // prepare
     $("#prepGrid").innerHTML = [[L.bringTitle, L.bring], [L.reqTitle, L.req], [L.safeTitle, L.safe]].map(([h, items]) => `<div class="prep-card shell reveal"><div class="core"><h4>${h}</h4><ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul></div></div>`).join("");
@@ -116,7 +117,7 @@
     const prof = ["02", "03", "04", "05"].includes(n) ? `<div class="dr-prof"><div class="h5">${U.prof}</div><img src="assets/maps/profile-${n}.svg" alt=""></div>` : "";
     $("#drawerPanel").innerHTML = `
       <button class="dr-close" data-close aria-label="${U.close}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <div class="dr-hero"><img src="${IMG(r.hero)}" alt="${r.heroCap}"></div>
+      <div class="dr-hero" data-zoom data-key="${r.hero}"><img src="${IMG(r.hero)}" alt="${r.heroCap}"></div>
       <div class="dr-body">
         <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="chip ${r.cat}">Route ${n}</span><span class="chip ${r.cat}">${CAT[r.cat]}</span>${dev ? `<span class="chip warn">${L.status.dev}</span>` : ""}</div>
         <h3>${r.name}</h3><div class="tl">${r.tagline}</div><p class="lead">${r.intro}</p>
@@ -127,7 +128,7 @@
         <div class="dr-cols"><div><div class="h5">${L.labels.programme}</div><ol class="steps">${r.programme.map((s) => `<li>${s}</li>`).join("")}</ol></div>
           <div><div class="h5">${L.labels.safety}</div><p class="safety ${dev ? "warn" : ""}">${r.safety}</p><p class="prelim">${L.prelim}</p></div></div>
         <div class="dr-map"><div class="h5">${U.map}</div><div class="shell"><div class="core"><img src="assets/maps/route-${n}${lang === "en" ? ".en" : ""}.jpg" alt="${U.map}" loading="lazy"></div></div><p class="cap">${r.mapCap}</p>${prof}</div>
-        <div class="dr-gal">${[...(r.inset || []), ...(r.gallery || [])].map((p) => `<figure class="shell"><div class="core"><img src="${IMG(p, true)}" alt="${cap(p)}" loading="lazy"></div><figcaption>${cap(p)}</figcaption></figure>`).join("")}</div>
+        <div class="dr-gal">${[r.hero, ...(r.inset || []), ...(r.gallery || [])].map((p) => `<figure class="shell" data-zoom data-key="${p}"><div class="core"><img src="${IMG(p, true)}" alt="${cap(p)}" loading="lazy"></div><figcaption>${cap(p)}</figcaption></figure>`).join("")}</div>
       </div>`;
     $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false"); document.body.classList.add("locked");
     $("#drawerPanel").scrollTop = 0; history.replaceState(null, "", `#route-${n}`);
@@ -144,13 +145,18 @@
 
   // events
   document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]:not(.menu a)');
+    if (a && a.getAttribute("href").length > 1) { const el = document.querySelector(a.getAttribute("href")); if (el) { e.preventDefault(); smoothTo(el); return; } }
+    if (e.target.closest("#bookBtn")) { e.preventDefault(); const b = $("#bookBtn"); b.classList.remove("ping"); void b.offsetWidth; b.classList.add("ping"); return; }
+    const z = e.target.closest("[data-zoom]"); if (z) { openLightbox(z); return; }
     const t = e.target.closest("[data-open],[data-close],[data-goto],#lang,#burger,.menu a");
     if (!t) return;
     if (t.dataset.open) openRoute(t.dataset.open);
     else if (t.hasAttribute("data-close")) closeDrawer();
-    else if (t.dataset.goto) { const n = t.dataset.goto; if (L.routes[n].facts) openRoute(n); else document.getElementById("route-" + n).scrollIntoView(); }
+    else if (t.dataset.goto) { const n = t.dataset.goto; if (L.routes[n].facts) openRoute(n); else smoothTo(document.getElementById("route-" + n)); }
     else if (t.id === "lang") { lang = lang === "ru" ? "en" : "ru"; localStorage.setItem("pwa-lang", lang); render(); }
-    else if (t.id === "burger" || t.matches(".menu a")) { const open = !$("#menu").classList.contains("open"); $("#menu").classList.toggle("open", open); $("#burger").setAttribute("aria-expanded", open); $("#menu").setAttribute("aria-hidden", !open); }
+    else if (t.id === "burger" || t.matches(".menu a")) {
+      if (t.matches(".menu a")) { e.preventDefault(); smoothTo(document.querySelector(t.getAttribute("href"))); } const open = !$("#menu").classList.contains("open"); $("#menu").classList.toggle("open", open); $("#burger").setAttribute("aria-expanded", open); $("#menu").setAttribute("aria-hidden", !open); }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
   // hover sync between map list and hotspots
@@ -162,6 +168,63 @@
   st.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; sx = e.clientX; sl = st.scrollLeft; st.style.scrollSnapType = "none"; });
   addEventListener("pointerup", () => { down = false; st.style.scrollSnapType = ""; });
   st.addEventListener("pointermove", (e) => { if (down) st.scrollLeft = sl - (e.clientX - sx); });
+
+  // ---------- lightbox ----------
+  let lbList = [], lbI = 0;
+  function openLightbox(el) {
+    const scope = el.closest("#drawerPanel, .chapter, #strip") || document;
+    const seen = new Set(); lbList = $$("[data-zoom]", scope).map((x) => x.dataset.key).filter((k) => !seen.has(k) && seen.add(k));
+    lbI = Math.max(0, lbList.indexOf(el.dataset.key)); showLb(); $("#lb").classList.add("open"); $("#lb").setAttribute("aria-hidden", "false");
+  }
+  function showLb() {
+    const k = lbList[lbI], im = $("#lbImg"); im.classList.remove("in");
+    const n = new Image(); n.onload = () => { im.src = n.src; requestAnimationFrame(() => im.classList.add("in")); }; n.src = IMG(k);
+    $("#lbCap").textContent = cap(k); $("#lbCount").textContent = `${lbI + 1} / ${lbList.length}`;
+    $("#lb").classList.toggle("single", lbList.length < 2);
+  }
+  const lbStep = (d) => { lbI = (lbI + d + lbList.length) % lbList.length; showLb(); };
+  const lbClose = () => { $("#lb").classList.remove("open"); $("#lb").setAttribute("aria-hidden", "true"); };
+  $("#lb").addEventListener("click", (e) => { if (e.target.closest(".lb-prev")) lbStep(-1); else if (e.target.closest(".lb-next")) lbStep(1); else if (!e.target.closest("#lbImg")) lbClose(); });
+  document.addEventListener("keydown", (e) => { if (!$("#lb").classList.contains("open")) return; if (e.key === "ArrowLeft") lbStep(-1); if (e.key === "ArrowRight") lbStep(1); if (e.key === "Escape") { e.stopImmediatePropagation(); lbClose(); } }, true);
+  let tx = 0; $("#lb").addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  $("#lb").addEventListener("touchend", (e) => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) lbStep(d < 0 ? 1 : -1); });
+
+  // ---------- smooth scrolling ----------
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(pointer: fine)").matches;
+  let target = scrollY, cur = scrollY, raf = 0, tween = null;
+  const maxY = () => document.documentElement.scrollHeight - innerHeight;
+  function loop() {
+    if (tween) {
+      const t = Math.min(1, (performance.now() - tween.t0) / tween.d), k = t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
+      cur = tween.from + (tween.to - tween.from) * k; scrollTo(0, cur);
+      if (t >= 1) { target = cur; tween = null; raf = 0; return; }
+    } else {
+      cur += (target - cur) * 0.085; if (Math.abs(target - cur) < 0.4) { cur = target; scrollTo(0, cur); raf = 0; return; } scrollTo(0, cur);
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  function smoothTo(el) {
+    if (!el) return; const to = Math.min(maxY(), Math.max(0, el.getBoundingClientRect().top + scrollY - (el.id === "top" ? 0 : 0)));
+    if (reduce) { scrollTo(0, to); return; }
+    cur = scrollY; tween = { from: cur, to, t0: performance.now(), d: Math.min(1800, Math.max(900, Math.abs(to - cur) * 0.35)) };
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  window.smoothTo = smoothTo;
+  if (finePointer && !reduce) {
+    document.documentElement.style.scrollBehavior = "auto";
+    addEventListener("wheel", (e) => {
+      if (e.ctrlKey || document.body.classList.contains("locked") || $("#lb").classList.contains("open")) return;
+      if (e.target.closest(".drawer-panel, .menu")) return;
+      if (e.target.closest(".strip-track") && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault(); tween = null;
+      if (!raf) { cur = scrollY; target = scrollY; }
+      const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+      target = Math.min(maxY(), Math.max(0, target + dy * 1.05));
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: false });
+    addEventListener("scroll", () => { if (!raf) { cur = target = scrollY; } }, { passive: true });
+  }
 
   render();
   const m = location.hash.match(/^#route-(\d\d)$/); if (m && L.routes[m[1]].facts) openRoute(m[1]);

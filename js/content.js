@@ -17,7 +17,7 @@ window.CONTENT = {
     ],
     conceptQuote: "Beyond the beach — там, где остров настоящий.",
     mapKicker: "Карта приключений",
-    mapTitle: "Шесть дорог<br><em>в дикий Панган</em>",
+    mapTitle: "Шесть приключений<br><em>дикого Пангана</em>",
     mapNote: "Пешие треки построены по данным OpenStreetMap. Схемы лодочных и автомобильных отрезков — условные.",
     legendWalk: "пеший маршрут", legendBoat: "лодка", legendCar: "трансфер", legendUnsure: "в разработке / уточняется",
     status: { dev: "в разработке", soon: "coming soon" },
@@ -25,7 +25,7 @@ window.CONTENT = {
     chooseTitle: "Три уровня <em>дикости</em>",
     cats: {
       easy: { name: "Easy Adventure", from: "1 900–2 900 ฿", fit: "базовая подготовка", diff: 2, text: "Короткие выходы к водопадам, природным купелям и смотровым. Свежесть воды, солнечные поляны, лёгкий темп.", photo: "phaeng-domsila/phaeng-cascade", routes: "Routes 01 · 02" },
-      jungle: { name: "Jungle Explorer", from: "2 900–3 900 ฿", fit: "базовая или хорошая", diff: 3, text: "Полноценный день в джунглях: подъёмы к панорамам, скрытые пляжи, купание и обед у моря.", photo: "bamboo-wai-nam/haad-tien-bay", routes: "Route 03" },
+      jungle: { name: "Jungle Explorer", from: "2 900–3 900 ฿", fit: "базовая или хорошая", diff: 3, text: "Полноценный день в джунглях: подъёмы к панорамам, скрытые пляжи, купание и обед у моря.", photo: "bamboo-wai-nam/hy-rock-view", routes: "Route 03" },
       wild: { name: "Wild Expedition", from: "3 500–4 500 ฿", fit: "хорошая подготовка", diff: 4.5, text: "Гранит, река, удалённые бухты. Длинные и технически сложные маршруты для тех, кто хочет почувствовать остров по-настоящему.", photo: "than-sadet/ts-cascade", routes: "Routes 04 · 05" }
     },
     perPerson: "с человека",
@@ -35,35 +35,35 @@ window.CONTENT = {
     routes: {
       "01": {
         name: "Paradise Waterfall", cat: "easy", tagline: "Утро у воды на тихом севере острова",
-        intro: "Тропа уходит от рыбацкой деревни Chaloklum в тень джунглей — к каскаду и природным купелям среди гладких валунов. Купаемся, пока остров только просыпается, а потом спускаемся к морю, где на воде покачиваются цветные лонгтейлы.",
-        hero: "paradise-waterfall/chaloklum-aerial-boat", heroCap: "Лонгтейл у берегов Chaloklum",
-        inset: ["paradise-waterfall/chaloklum-boats", "paradise-waterfall/chaloklum-aerial-cove"],
+        intro: "Тропа уходит от рыбацкой деревни Chaloklum в тень джунглей — к каскаду и природным купелям среди гладких валунов. Купаемся, пока остров только просыпается, а потом спускаемся к морю, в тихую рыбацкую деревню Chaloklum.",
+        hero: "paradise-waterfall/pw-pool", heroCap: "Изумрудная купель Paradise Waterfall",
+        inset: ["paradise-waterfall/pw-fall", "paradise-waterfall/pw-red"],
         facts: { duration: "1,5–2,5 ч · или 4–5 ч в формате Northern Phangan", distance: "≈2,5 км (уточняется)", gain: "≈150 м", walk: "1–1,5 ч", difficulty: 2, age: "10–55", fitness: "базовая", price: "1 900–2 900 ฿" },
         programme: ["Встреча и трансфер на север острова", "Тропа к Paradise Waterfall и природным купелям", "Купание и отдых на валунах", "Подъём к верхним каскадам (по уровню воды)", "Опция Northern Phangan: деревня Chaloklum, пляж, обед у моря"],
         safety: "Камни у воды скользкие — нужна обувь с протектором. Лучший сезон — с октября по март; в сухие месяцы верхние каскады могут пересыхать.",
-        gallery: ["paradise-waterfall/chaloklum-beach", "paradise-waterfall/chaloklum-aerial-bay"],
+        gallery: ["paradise-waterfall/pw-lagoon", "paradise-waterfall/pw-cascades"],
         mapCap: "Схема: водопад, деревня и пляж — реальные точки; расширенная петля у водопада будет проложена после разведки."
       },
       "02": {
         name: "Phaeng Waterfall & Domsila", cat: "easy", tagline: "Morning Jungle Escape",
         intro: "Национальный парк в самом сердце острова. Вода сбегает по гранитным плитам, корни деревьев превращаются в ступени, а через двадцать минут подъёма лес расступается — и с Domsila открывается весь запад Пангана до островов Ko Tae Nai и Samui.",
         hero: "phaeng-domsila/phaeng-cascade", heroCap: "Каскады Phaeng",
-        inset: ["phaeng-domsila/domsila-view", "phaeng-domsila/phaeng-granite"],
+        inset: ["phaeng-domsila/ds-panorama", "phaeng-domsila/phaeng-flow"],
         facts: { duration: "1,5–2,5 ч", distance: "1,5–2,9 км (базовый / расширенный)", gain: "≈90–280 м", walk: "40 мин – 1,5 ч", difficulty: 2.5, age: "12–55", fitness: "базовая", price: "1 900–2 900 ฿" },
         programme: ["Вход в национальный парк Than Sadet–Ko Pha-ngan", "Каскады Phaeng Noi и Phaeng Yai", "Подъём по корням и верёвочному участку к Domsila", "Панорама и фото над островом", "Купание в купели на обратном пути"],
         safety: "Короткий крутой участок с верёвками и корнями. Парк работает примерно с 08:30 до 16:30, вход оплачивается наличными. В конце сухого сезона водопад становится скромнее.",
-        gallery: ["phaeng-domsila/phaeng-stream", "phaeng-domsila/domsila-forest"],
+        gallery: ["phaeng-domsila/ds-panorama-2", "phaeng-domsila/phaeng-stream"],
         mapCap: "Пеший трек: парковка парка → Domsila по тропам OpenStreetMap, 0,54 км в одну сторону."
       },
       "03": {
         name: "Three Hidden Beaches", cat: "jungle", tagline: "Bamboo & Wai Nam — туда, куда не ведут дороги",
         intro: "Из шумного Haad Rin тропа круто уходит в джунгли — и через час под ногами уже только море. Haad Yuan, Haad Tien, Wai Nam: три бухты восточного побережья, где нет машин, а обед подают на скалах Bamboo Huts. Назад — на традиционной тайской лодке вдоль берега.",
-        hero: "bamboo-wai-nam/haad-tien-bay", heroCap: "Бухта Haad Tien",
-        inset: ["bamboo-wai-nam/haad-rin-aerial", "general/jungle-forest"],
+        hero: "bamboo-wai-nam/hy-rock-view", heroCap: "Вид с камня-смотровой над Haad Yuan",
+        inset: ["bamboo-wai-nam/hy-rock-drone", "bamboo-wai-nam/hy-aerial"],
         facts: { duration: "4,5–5,5 ч", distance: "≈5,5 км", gain: "≈320 м", walk: "2,5–3 ч", difficulty: 3, age: "14–55", fitness: "базовая или хорошая", price: "2 900–3 900 ฿" },
         programme: ["Старт в Haad Rin, крутой подъём в джунгли (≈20 мин)", "Смотровая над Haad Yuan, 276 м", "Спуск к Haad Yuan и купание", "Обед на скалах Bamboo Huts", "Переход через мыс к Haad Tien и Wai Nam", "Возвращение на лонгтейле в Haad Rin"],
         safety: "Начальный подъём тяжёлый, в джунглях жарко и влажно — берём 2 л воды и электролиты. Лодка выходит только при спокойном море; иначе возвращаемся пешком или на 4×4.",
-        gallery: ["bamboo-wai-nam/haad-rin-nok", "general/jungle-track"],
+        gallery: ["bamboo-wai-nam/hy-bamboo", "bamboo-wai-nam/hy-tien"],
         mapCap: "Пеший трек по данным OpenStreetMap: 5,46 км, +321 м. Линия лодки — схематично."
       },
       "04": {
@@ -131,7 +131,7 @@ window.CONTENT = {
     ],
     conceptQuote: "Beyond the beach — where the island is real.",
     mapKicker: "Adventure map",
-    mapTitle: "Six ways<br><em>into wild Phangan</em>",
+    mapTitle: "Six adventures<br><em>in wild Phangan</em>",
     mapNote: "Hiking tracks are based on OpenStreetMap data. Boat and car legs are schematic.",
     legendWalk: "hiking route", legendBoat: "boat", legendCar: "transfer", legendUnsure: "in development / to be confirmed",
     status: { dev: "in development", soon: "coming soon" },
@@ -139,7 +139,7 @@ window.CONTENT = {
     chooseTitle: "Three levels <em>of wild</em>",
     cats: {
       easy: { name: "Easy Adventure", from: "1,900–2,900 ฿", fit: "basic fitness", diff: 2, text: "Short escapes to waterfalls, natural pools and viewpoints. Fresh water, sunny clearings, an easy pace.", photo: "phaeng-domsila/phaeng-cascade", routes: "Routes 01 · 02" },
-      jungle: { name: "Jungle Explorer", from: "2,900–3,900 ฿", fit: "basic to good fitness", diff: 3, text: "A full jungle day: climbs to panoramas, hidden beaches, swimming and lunch by the sea.", photo: "bamboo-wai-nam/haad-tien-bay", routes: "Route 03" },
+      jungle: { name: "Jungle Explorer", from: "2,900–3,900 ฿", fit: "basic to good fitness", diff: 3, text: "A full jungle day: climbs to panoramas, hidden beaches, swimming and lunch by the sea.", photo: "bamboo-wai-nam/hy-rock-view", routes: "Route 03" },
       wild: { name: "Wild Expedition", from: "3,500–4,500 ฿", fit: "good fitness", diff: 4.5, text: "Granite, river, remote coves. Long, technical routes for those who want to feel the real island.", photo: "than-sadet/ts-cascade", routes: "Routes 04 · 05" }
     },
     perPerson: "per person",
@@ -149,35 +149,35 @@ window.CONTENT = {
     routes: {
       "01": {
         name: "Paradise Waterfall", cat: "easy", tagline: "A morning by the water on the quiet north coast",
-        intro: "The trail leaves the fishing village of Chaloklum for the shade of the jungle — to a cascade and natural pools among smooth boulders. We swim while the island is still waking up, then walk down to the sea where colourful longtails rock on the water.",
-        hero: "paradise-waterfall/chaloklum-aerial-boat", heroCap: "Longtail off Chaloklum",
-        inset: ["paradise-waterfall/chaloklum-boats", "paradise-waterfall/chaloklum-aerial-cove"],
+        intro: "The trail leaves the fishing village of Chaloklum for the shade of the jungle — to a cascade and natural pools among smooth boulders. We swim while the island is still waking up, then head down to the sea and the quiet fishing village of Chaloklum.",
+        hero: "paradise-waterfall/pw-pool", heroCap: "The emerald pool of Paradise Waterfall",
+        inset: ["paradise-waterfall/pw-fall", "paradise-waterfall/pw-red"],
         facts: { duration: "1.5–2.5 h · or 4–5 h as Northern Phangan", distance: "≈2.5 km (tbc)", gain: "≈150 m", walk: "1–1.5 h", difficulty: 2, age: "10–55", fitness: "basic", price: "1,900–2,900 ฿" },
         programme: ["Meet & transfer to the north of the island", "Trail to Paradise Waterfall and natural pools", "Swim and rest on the boulders", "Climb to the upper cascades (water permitting)", "Northern Phangan option: Chaloklum village, beach, seaside lunch"],
         safety: "Rocks by the water are slippery — shoes with grip are a must. Best season October–March; upper cascades can dry out in the dry months.",
-        gallery: ["paradise-waterfall/chaloklum-beach", "paradise-waterfall/chaloklum-aerial-bay"],
+        gallery: ["paradise-waterfall/pw-lagoon", "paradise-waterfall/pw-cascades"],
         mapCap: "Schematic: waterfall, village and beach are real points; the extended loop will be drawn after scouting."
       },
       "02": {
         name: "Phaeng Waterfall & Domsila", cat: "easy", tagline: "Morning Jungle Escape",
         intro: "A national park in the very heart of the island. Water slides over granite slabs, tree roots become stairs — and after twenty minutes of climbing the forest opens up: from Domsila you see the whole west of Phangan out to Ko Tae Nai and Samui.",
         hero: "phaeng-domsila/phaeng-cascade", heroCap: "Phaeng cascades",
-        inset: ["phaeng-domsila/domsila-view", "phaeng-domsila/phaeng-granite"],
+        inset: ["phaeng-domsila/ds-panorama", "phaeng-domsila/phaeng-flow"],
         facts: { duration: "1.5–2.5 h", distance: "1.5–2.9 km (basic / extended)", gain: "≈90–280 m", walk: "40 min – 1.5 h", difficulty: 2.5, age: "12–55", fitness: "basic", price: "1,900–2,900 ฿" },
         programme: ["Enter Than Sadet–Ko Pha-ngan National Park", "Phaeng Noi and Phaeng Yai cascades", "Climb over roots and a roped section to Domsila", "Panorama and photos above the island", "A swim in the pool on the way back"],
         safety: "Short steep section with ropes and roots. The park is open roughly 08:30–16:30, entry is paid in cash. The waterfall is modest at the end of the dry season.",
-        gallery: ["phaeng-domsila/phaeng-stream", "phaeng-domsila/domsila-forest"],
+        gallery: ["phaeng-domsila/ds-panorama-2", "phaeng-domsila/phaeng-stream"],
         mapCap: "Hiking track: park parking → Domsila along OpenStreetMap trails, 0.54 km one way."
       },
       "03": {
         name: "Three Hidden Beaches", cat: "jungle", tagline: "Bamboo & Wai Nam — where no roads go",
         intro: "From lively Haad Rin the trail climbs steeply into the jungle — and an hour later there is only sea below. Haad Yuan, Haad Tien, Wai Nam: three east-coast coves with no cars, and lunch served on the rocks of Bamboo Huts. Back by traditional Thai longtail along the coast.",
-        hero: "bamboo-wai-nam/haad-tien-bay", heroCap: "Haad Tien bay",
-        inset: ["bamboo-wai-nam/haad-rin-aerial", "general/jungle-forest"],
+        hero: "bamboo-wai-nam/hy-rock-view", heroCap: "View from the Haad Yuan viewpoint rock",
+        inset: ["bamboo-wai-nam/hy-rock-drone", "bamboo-wai-nam/hy-aerial"],
         facts: { duration: "4.5–5.5 h", distance: "≈5.5 km", gain: "≈320 m", walk: "2.5–3 h", difficulty: 3, age: "14–55", fitness: "basic to good", price: "2,900–3,900 ฿" },
         programme: ["Start in Haad Rin, steep climb into the jungle (≈20 min)", "Haad Yuan viewpoint, 276 m", "Descent to Haad Yuan and a swim", "Lunch on the rocks at Bamboo Huts", "Over the headland to Haad Tien and Wai Nam", "Longtail ride back to Haad Rin"],
         safety: "The first climb is tough and the jungle is hot and humid — bring 2 L of water and electrolytes. The boat runs only in calm seas; otherwise we return on foot or by 4×4.",
-        gallery: ["bamboo-wai-nam/haad-rin-nok", "general/jungle-track"],
+        gallery: ["bamboo-wai-nam/hy-bamboo", "bamboo-wai-nam/hy-tien"],
         mapCap: "Hiking track from OpenStreetMap: 5.46 km, +321 m. Boat line is schematic."
       },
       "04": {
