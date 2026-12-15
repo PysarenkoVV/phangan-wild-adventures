@@ -8,7 +8,7 @@
       gallery: { kicker: "Остров вблизи", title: "Реальные места <em>наших троп</em>" },
       book: { title: "Остров <em>ждёт</em>", pdf: "Скачать каталог PDF" },
       foot: { credits: "Фото, карты и лицензии" },
-      close: "Закрыть", map: "Схема маршрута", prof: "Профиль высоты", gal: "Фото маршрута"
+      close: "Закрыть", more: "Подробнее", catWhat: "Что это значит", catWho: "Кому подходит", catFeel: "Чего ждать", catRoutes: "Маршруты категории", back: "Назад к", soonBtn: "Скоро", map: "Схема маршрута", prof: "Профиль высоты", gal: "Фото маршрута"
     },
     en: {
       nav: { routes: "Routes", map: "Map", prepare: "Prepare", prices: "Prices", book: "Booking" },
@@ -17,7 +17,7 @@
       gallery: { kicker: "Up close", title: "The real places <em>on our trails</em>" },
       book: { title: "The island <em>is waiting</em>", pdf: "Download PDF catalogue" },
       foot: { credits: "Photos, maps & licences" },
-      close: "Close", map: "Route map", prof: "Elevation profile", gal: "Route photos"
+      close: "Close", more: "Details", catWhat: "What it means", catWho: "Who it suits", catFeel: "What to expect", catRoutes: "Routes in this category", back: "Back to", soonBtn: "Soon", map: "Route map", prof: "Elevation profile", gal: "Route photos"
     }
   };
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -52,11 +52,12 @@
     // bento categories (asymmetric)
     const size = { easy: "", jungle: "", wild: "" };
     $("#bento").innerHTML = ["easy", "jungle", "wild"].map((k) => { const c = L.cats[k]; return `
-      <figure class="bcard shell ${size[k]} ${k} reveal"><div class="core">
+      <figure class="bcard shell ${size[k]} ${k} reveal" data-cat="${k}" tabindex="0" role="button" aria-label="${c.name}"><div class="core">
         <img src="${IMG(c.photo)}" alt="" loading="lazy"><div class="sh"></div>
         <span class="chip ${k} tag">${c.routes}</span>
         <div class="txt"><h3>${c.name}</h3><p>${c.text}</p>
-          <div class="meta"><div class="price">${c.from}<small>${L.perPerson} · ${c.fit}</small></div>${dots(c.diff)}</div></div>
+          <div class="meta"><div class="price">${c.from}<small>${L.perPerson} · ${c.fit}</small></div>${dots(c.diff)}</div>
+          <span class="cat-more">${U.more}${ARROW}</span></div>
       </div></figure>`; }).join("");
 
     // chapters
@@ -110,13 +111,48 @@
     observe(); if (window.sizeGallery) sizeGallery();
   }
 
+  // category drawer
+  let fromCat = null;
+  function openCat(k) {
+    const c = L.cats[k], R = L.routes; fromCat = k;
+    const card = (n) => { const r = R[n], f = r.facts, soon = !f, dev = n === "04";
+      return `<button class="rcard" ${soon ? `data-soon="${n}"` : `data-open-in="${n}"`}>
+        <span class="rc-img"><img src="${IMG(r.hero, true)}" alt="" loading="lazy"></span>
+        <span class="rc-txt"><span class="rc-top"><span class="chip ${r.cat}">Route ${n}</span>${dev ? `<span class="chip warn">${L.status.dev}</span>` : ""}${soon ? `<span class="chip soon">Coming soon</span>` : ""}</span>
+          <span class="rc-name">${r.name}</span><span class="rc-tl">${r.tagline}</span>
+          ${f ? `<span class="rc-facts"><span>${f.duration.split(" · ")[0]}</span><span>${f.distance}</span><span>${f.price}</span></span>` : ""}
+          <span class="rc-go">${soon ? U.soonBtn : U.routes.more}${ARROW}</span></span></button>`; };
+    $("#drawerPanel").innerHTML = `
+      <button class="dr-close" data-close aria-label="${U.close}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="dr-hero" data-zoom data-key="${c.photo}"><img src="${IMG(c.photo)}" alt=""></div>
+      <div class="dr-body ${k}">
+        <span class="chip ${k}">${c.routes}</span>
+        <h3>${c.name}</h3>
+        <div class="cat-sum"><div><span>${L.labels.difficulty}</span>${dots(c.diff)}</div><div><span>${L.labels.fitness}</span><b>${c.fit}</b></div><div><span>${L.labels.price}</span><b>${c.from} · ${L.perPerson}</b></div></div>
+        <div class="h5">${U.catWhat}</div><p class="lead">${c.long}</p>
+        <div class="dr-cols" style="margin-top:36px">
+          <div><div class="h5">${U.catWho}</div><ul class="ticks">${c.forWho.map((x) => `<li>${x}</li>`).join("")}</ul></div>
+          <div><div class="h5">${U.catFeel}</div><ul class="ticks">${c.feel.map((x) => `<li>${x}</li>`).join("")}</ul></div>
+        </div>
+        <div class="h5" style="margin-top:48px">${U.catRoutes}</div>
+        <div class="rcards">${c.routeIds.map(card).join("")}</div>
+      </div>`;
+    showDrawer();
+  }
+  function showDrawer() {
+    $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false"); document.body.classList.add("locked");
+    $("#drawerPanel").scrollTop = 0;
+  }
+
   // drawer
-  function openRoute(n) {
+  function openRoute(n, viaCat) {
+    if (!viaCat) fromCat = null;
     const r = L.routes[n], f = r.facts; if (!f) return;
     const dev = n === "04";
     const prof = ["02", "03", "04", "05"].includes(n) ? `<div class="dr-prof"><div class="h5">${U.prof}</div><img src="assets/maps/profile-${n}.svg" alt=""></div>` : "";
     $("#drawerPanel").innerHTML = `
       <button class="dr-close" data-close aria-label="${U.close}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      ${fromCat ? `<button class="dr-back" data-back-cat="${fromCat}"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>${U.back} ${L.cats[fromCat].name}</button>` : ""}
       <div class="dr-hero" data-zoom data-key="${r.hero}"><img src="${IMG(r.hero)}" alt="${r.heroCap}"></div>
       <div class="dr-body">
         <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="chip ${r.cat}">Route ${n}</span><span class="chip ${r.cat}">${CAT[r.cat]}</span>${dev ? `<span class="chip warn">${L.status.dev}</span>` : ""}</div>
@@ -130,8 +166,7 @@
         <div class="dr-map"><div class="h5">${U.map}</div><div class="shell"><div class="core"><img src="assets/maps/route-${n}${lang === "en" ? ".en" : ""}.jpg" alt="${U.map}" loading="lazy"></div></div><p class="cap">${r.mapCap}</p>${prof}</div>
         <div class="dr-gal">${[r.hero, ...(r.inset || []), ...(r.gallery || [])].map((p) => `<figure class="shell" data-zoom data-key="${p}"><div class="core"><img src="${IMG(p, true)}" alt="${cap(p)}" loading="lazy"></div><figcaption>${cap(p)}</figcaption></figure>`).join("")}</div>
       </div>`;
-    $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false"); document.body.classList.add("locked");
-    $("#drawerPanel").scrollTop = 0; history.replaceState(null, "", `#route-${n}`);
+    showDrawer(); history.replaceState(null, "", `#route-${n}`);
   }
   function closeDrawer() { $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true"); document.body.classList.remove("locked"); }
 
@@ -148,7 +183,11 @@
     const a = e.target.closest('a[href^="#"]:not(.menu a)');
     if (a && a.getAttribute("href").length > 1) { const el = document.querySelector(a.getAttribute("href")); if (el) { e.preventDefault(); smoothTo(el); return; } }
     if (e.target.closest("#bookBtn")) { e.preventDefault(); const b = $("#bookBtn"); b.classList.remove("ping"); void b.offsetWidth; b.classList.add("ping"); return; }
-    const z = e.target.closest("[data-zoom]"); if (z) { openLightbox(z); return; }
+    const z = e.target.closest("[data-zoom]"); if (z && !z.closest(".bcard")) { openLightbox(z); return; }
+    const oc = e.target.closest("[data-cat]"); if (oc) { openCat(oc.dataset.cat); return; }
+    const oi = e.target.closest("[data-open-in]"); if (oi) { openRoute(oi.dataset.openIn, true); return; }
+    const bc = e.target.closest("[data-back-cat]"); if (bc) { openCat(bc.dataset.backCat); return; }
+    const so = e.target.closest("[data-soon]"); if (so) { closeDrawer(); setTimeout(() => smoothTo(document.getElementById("route-" + so.dataset.soon)), 450); return; }
     const t = e.target.closest("[data-open],[data-close],[data-goto],#lang,#burger,.menu a");
     if (!t) return;
     if (t.dataset.open) openRoute(t.dataset.open);
@@ -158,7 +197,7 @@
     else if (t.id === "burger" || t.matches(".menu a")) {
       if (t.matches(".menu a")) { e.preventDefault(); smoothTo(document.querySelector(t.getAttribute("href"))); } const open = !$("#menu").classList.contains("open"); $("#menu").classList.toggle("open", open); $("#burger").setAttribute("aria-expanded", open); $("#menu").setAttribute("aria-hidden", !open); }
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); if (e.key === "Enter" && e.target.dataset && e.target.dataset.cat) openCat(e.target.dataset.cat); });
   // hover sync between map list and hotspots
   document.addEventListener("mouseover", (e) => { const t = e.target.closest("[data-r]"); $$("[data-r]").forEach((x) => x.classList.toggle("on", !!t && x.dataset.r === t.dataset.r)); });
   // nav becomes solid after hero
