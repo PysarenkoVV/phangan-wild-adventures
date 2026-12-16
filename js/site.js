@@ -2,7 +2,7 @@
 (() => {
   const UI = {
     ru: {
-      nav: { routes: "Маршруты", map: "Карта", prepare: "Подготовка", prices: "Цены", book: "Бронирование" },
+      nav: { routes: "Маршруты", map: "Фото", prepare: "Подготовка", prices: "Цены", book: "Бронирование" },
       hero: { kicker: "Koh Phangan · Thailand", cta: "Выбрать приключение" },
       routes: { kicker: "Маршруты", title: "Шесть глав <em>дикого острова</em>", more: "Маршрут подробно" },
       gallery: { kicker: "Остров вблизи", title: "Реальные места <em>наших троп</em>" },
@@ -11,7 +11,7 @@
       close: "Закрыть", more: "Подробнее", catWhat: "Что это значит", catWho: "Кому подходит", catFeel: "Чего ждать", catRoutes: "Маршруты категории", back: "Назад к", soonBtn: "Скоро", map: "Схема маршрута", prof: "Профиль высоты", gal: "Фото маршрута"
     },
     en: {
-      nav: { routes: "Routes", map: "Map", prepare: "Prepare", prices: "Prices", book: "Booking" },
+      nav: { routes: "Routes", map: "Photos", prepare: "Prepare", prices: "Prices", book: "Booking" },
       hero: { kicker: "Koh Phangan · Thailand", cta: "Choose your adventure" },
       routes: { kicker: "Routes", title: "Six chapters <em>of a wild island</em>", more: "Route details" },
       gallery: { kicker: "Up close", title: "The real places <em>on our trails</em>" },
@@ -40,6 +40,7 @@
       bookBtn: lang === "ru" ? "Забронировать через агента" : "Book via your travel agent",
       nav: U.nav, hero: { ...U.hero, sub: L.coverSub },
       about: { kicker: L.conceptKicker, title: L.conceptTitle.replace("<br>", " "), lead: L.conceptLead, quote: L.conceptQuote },
+      trail: { start: lang === "ru" ? "Старт маршрута · листайте вниз" : "Trail start · scroll down" },
       choose: { kicker: L.chooseKicker, title: L.chooseTitle }, routes: U.routes, map: { kicker: L.mapKicker, title: L.mapTitle.replace("<br>", " "), note: L.mapNote },
       gallery: U.gallery, prep: { kicker: L.prepKicker, title: L.prepTitle }, cmp: { kicker: L.cmpKicker, title: L.cmpTitle, note: L.cmpNote },
       book: { ...U.book, lead: L.finalLead, cta: L.finalCta }, foot: U.foot
@@ -62,7 +63,7 @@
 
     // chapters
     const R = L.routes;
-    $("#chapters").innerHTML = Object.keys(R).map((n) => {
+    if ($("#chapters")) $("#chapters").innerHTML = Object.keys(R).map((n) => {
       const r = R[n], f = r.facts, soon = n === "06", dev = n === "04";
       const chips = `<span class="chip ${r.cat}">${CAT[r.cat]}</span>${dev ? `<span class="chip warn">${L.status.dev}</span>` : ""}${soon ? `<span class="chip soon">Coming soon</span>` : ""}`;
       const facts = f ? `<div class="facts"><div><span>${L.labels.duration}</span>${f.duration.split(" · ")[0]}</div><div><span>${L.labels.distance}</span>${f.distance}</div><div class="${r.cat}"><span>${L.labels.difficulty}</span>${dots(f.difficulty)}</div><div><span>${L.labels.price}</span>${f.price}</div></div>` : `<p class="note" style="margin:24px 0 32px">${r.note}</p>`;
@@ -83,12 +84,12 @@
     // map list + hotspots
     const numCls = (n) => (n === "04" ? "dev" : n === "06" ? "soon" : R[n].cat);
     const stat = (n) => (n === "04" ? `<span class="st">${L.status.dev}</span>` : n === "06" ? `<span class="st" style="color:#cfd6d2">${L.status.soon}</span>` : "");
-    $("#rlist").innerHTML = Object.keys(R).map((n) => `<li data-r="${n}"><button data-goto="${n}"><span class="rnum ${numCls(n)}">${n}</span><span><span class="nm">${R[n].name}</span><span class="ct" style="display:block">${CAT[R[n].cat]}</span></span>${stat(n)}</button></li>`).join("");
-    $("#islandImg").src = `assets/maps/island${lang === "en" ? ".en" : ""}.jpg`;
+    if ($("#rlist")) $("#rlist").innerHTML = Object.keys(R).map((n) => `<li data-r="${n}"><button data-goto="${n}"><span class="rnum ${numCls(n)}">${n}</span><span><span class="nm">${R[n].name}</span><span class="ct" style="display:block">${CAT[R[n].cat]}</span></span>${stat(n)}</button></li>`).join("");
+    if ($("#islandImg")) $("#islandImg").src = `assets/maps/island${lang === "en" ? ".en" : ""}.jpg`;
     $$(".hot").forEach((h) => h.remove());
     Object.entries(window.PINS || {}).forEach(([n, [x, y]]) => {
       const b = document.createElement("button"); b.className = "hot"; b.style.left = x + "%"; b.style.top = y + "%"; b.dataset.goto = n; b.dataset.r = n; b.setAttribute("aria-label", R[n].name);
-      $("#mapframe").appendChild(b);
+      if ($("#mapframe")) $("#mapframe").appendChild(b);
     });
 
     // gallery strip
@@ -109,6 +110,8 @@
     $("#pdfLink").href = `assets/downloads/Phangan_Wild_Adventures_${lang.toUpperCase()}.pdf`;
     $("#credits").innerHTML = `<p>${L.creditsLead}</p>` + (window.CREDITS || []).map((c) => `<p>${lang === "ru" ? c.cap_ru : c.cap_en} — ${c.author}, ${c.license}. <a href="${c.url}" target="_blank" rel="noopener">Wikimedia Commons</a></p>`).join("");
     observe(); if (window.sizeGallery) sizeGallery();
+    window.PWA = { lang, L, U, IMG, cap, dots, CAT, ARROW, openRoute, openLightbox: (el) => openLightbox(el) };
+    dispatchEvent(new CustomEvent("pwa:render"));
   }
 
   // category drawer
@@ -175,7 +178,7 @@
   function observe() {
     io && io.disconnect();
     io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    $$(".reveal:not(.in)").forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 70}ms`; io.observe(el); });
+    $$(".reveal:not(.in)").filter((el) => !(document.body.classList.contains("has-trail") && el.closest("[data-stop]"))).forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 70}ms`; io.observe(el); });
   }
 
   // events
@@ -187,12 +190,12 @@
     const oc = e.target.closest("[data-cat]"); if (oc) { openCat(oc.dataset.cat); return; }
     const oi = e.target.closest("[data-open-in]"); if (oi) { openRoute(oi.dataset.openIn, true); return; }
     const bc = e.target.closest("[data-back-cat]"); if (bc) { openCat(bc.dataset.backCat); return; }
-    const so = e.target.closest("[data-soon]"); if (so) { closeDrawer(); setTimeout(() => smoothTo(document.getElementById("route-" + so.dataset.soon)), 450); return; }
+    const so = e.target.closest("[data-soon]"); if (so) { closeDrawer(); setTimeout(() => (window.journeyGo ? window.journeyGo(so.dataset.soon) : smoothTo(document.getElementById("route-" + so.dataset.soon))), 450); return; }
     const t = e.target.closest("[data-open],[data-close],[data-goto],#lang,#burger,.menu a");
     if (!t) return;
     if (t.dataset.open) openRoute(t.dataset.open);
     else if (t.hasAttribute("data-close")) closeDrawer();
-    else if (t.dataset.goto) { const n = t.dataset.goto; if (L.routes[n].facts) openRoute(n); else smoothTo(document.getElementById("route-" + n)); }
+    else if (t.dataset.goto) { const n = t.dataset.goto; if (L.routes[n].facts) openRoute(n); else (window.journeyGo ? window.journeyGo(n) : smoothTo(document.getElementById("route-" + n))); }
     else if (t.id === "lang") { lang = lang === "ru" ? "en" : "ru"; localStorage.setItem("pwa-lang", lang); render(); }
     else if (t.id === "burger" || t.matches(".menu a")) {
       if (t.matches(".menu a")) { e.preventDefault(); smoothTo(document.querySelector(t.getAttribute("href"))); } const open = !$("#menu").classList.contains("open"); $("#menu").classList.toggle("open", open); $("#burger").setAttribute("aria-expanded", open); $("#menu").setAttribute("aria-hidden", !open); }
@@ -219,7 +222,7 @@
   // ---------- lightbox ----------
   let lbList = [], lbI = 0;
   function openLightbox(el) {
-    const scope = el.closest("#drawerPanel, .chapter, #strip") || document;
+    const scope = el.closest("#drawerPanel, .chapter, #strip, .jp") || document;
     const seen = new Set(); lbList = $$("[data-zoom]", scope).map((x) => x.dataset.key).filter((k) => !seen.has(k) && seen.add(k));
     lbI = Math.max(0, lbList.indexOf(el.dataset.key)); showLb(); $("#lb").classList.add("open"); $("#lb").setAttribute("aria-hidden", "false");
   }
@@ -269,7 +272,10 @@
       target = Math.min(maxY(), Math.max(0, target + dy * 1.05));
       if (!raf) raf = requestAnimationFrame(loop);
     }, { passive: false });
-    addEventListener("scroll", () => { if (!raf) { cur = target = scrollY; } }, { passive: true });
+    addEventListener("scroll", () => {
+      if (raf && Math.abs(scrollY - cur) > 3 && cur <= maxY()) { cancelAnimationFrame(raf); raf = 0; tween = null; } // scrollbar/keys/programmatic scroll wins
+      if (!raf) { cur = target = scrollY; }
+    }, { passive: true });
   }
 
   render(); sizeGallery(); addEventListener("load", sizeGallery);

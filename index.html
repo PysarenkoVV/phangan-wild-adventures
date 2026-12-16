@@ -11,9 +11,10 @@
 <meta property="og:image" content="assets/img/general__cover-aerial.jpg">
 <link rel="preload" href="assets/img/general__cover-aerial.jpg" as="image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=202612160522">
+<link rel="stylesheet" href="css/site.css?v=202612160822">
+<link rel="stylesheet" href="css/trail.css?v=202612160822">
 </head>
-<body>
+<body class="has-trail">
 <div class="grain" aria-hidden="true"></div>
 
 <!-- Floating island nav -->
@@ -23,7 +24,7 @@
     <span>Phangan<b>Wild Adventures</b></span>
   </a>
   <nav class="nav-links" aria-label="main">
-    <a href="#routes" data-i18n="nav.routes"></a><a href="#map" data-i18n="nav.map"></a><a href="#prepare" data-i18n="nav.prepare"></a><a href="#prices" data-i18n="nav.prices"></a>
+    <a href="#routes" data-i18n="nav.routes"></a><a href="#gallery" data-i18n="nav.map"></a><a href="#prepare" data-i18n="nav.prepare"></a><a href="#prices" data-i18n="nav.prices"></a>
   </nav>
   <div class="nav-right">
     <button class="lang" id="lang" aria-label="Language"><span data-l="ru">RU</span><span data-l="en">EN</span></button>
@@ -31,12 +32,12 @@
   </div>
 </header>
 <div class="menu" id="menu" aria-hidden="true">
-  <nav><a href="#routes" data-i18n="nav.routes"></a><a href="#map" data-i18n="nav.map"></a><a href="#prepare" data-i18n="nav.prepare"></a><a href="#prices" data-i18n="nav.prices"></a><a href="#book" data-i18n="nav.book"></a></nav>
+  <nav><a href="#routes" data-i18n="nav.routes"></a><a href="#gallery" data-i18n="nav.map"></a><a href="#prepare" data-i18n="nav.prepare"></a><a href="#prices" data-i18n="nav.prices"></a><a href="#book" data-i18n="nav.book"></a></nav>
 </div>
 
 <main id="top">
   <!-- HERO -->
-  <section class="hero" id="hero">
+  <section class="hero" id="hero" data-stop="start">
     <div class="hero-media"><img src="assets/img/general__cover-aerial.jpg" alt="" fetchpriority="high"></div>
     <div class="hero-shade"></div>
     <div class="hero-inner">
@@ -49,12 +50,12 @@
         <div class="hero-meta" id="heroMeta"></div>
       </div>
     </div>
-    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    <div class="trail-start" id="trailStart" aria-hidden="true"><i></i><span data-i18n="trail.start"></span></div>
     <div class="hero-coords">9°45′ N · 100°01′ E</div>
   </section>
 
   <!-- MANIFESTO -->
-  <section class="manifesto" id="about">
+  <section class="manifesto" id="about" data-stop="about">
     <div class="topo-bg"></div>
     <div class="wrap split">
       <div class="split-text">
@@ -72,36 +73,32 @@
   </section>
 
   <!-- CATEGORIES -->
-  <section class="cats" id="choose">
+  <section class="cats" id="choose" data-stop="choose">
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow reveal" data-i18n="choose.kicker"></span><h2 class="display reveal" data-i18n-html="choose.title"></h2></div>
       <div class="bento" id="bento"></div>
     </div>
   </section>
 
-  <!-- ROUTES (chapters) -->
-  <section class="routes" id="routes">
-    <div class="wrap sec-head center"><span class="eyebrow reveal" data-i18n="routes.kicker"></span><h2 class="display reveal" data-i18n-html="routes.title"></h2></div>
-    <div id="chapters"></div>
-  </section>
-
-  <!-- MAP -->
-  <section class="mapsec" id="map">
-    <div class="wrap mapgrid">
-      <div class="mapstage reveal">
-        <div class="mapframe" id="mapframe"><img id="islandImg" src="assets/maps/island.jpg" alt=""></div>
-      </div>
-      <div class="mapside">
-        <span class="eyebrow reveal" data-i18n="map.kicker"></span>
-        <h2 class="display reveal" data-i18n-html="map.title"></h2>
-        <ul class="rlist" id="rlist"></ul>
-        <p class="note" data-i18n="map.note"></p>
+  <!-- JOURNEY: live map chapter -->
+  <section class="journey" id="routes" data-stop="routes">
+    <div class="wrap sec-head jr-head"><span class="eyebrow reveal" data-i18n="routes.kicker"></span><h2 class="display reveal" data-i18n-html="map.title"></h2><p class="lead reveal" id="jrLead"></p></div>
+    <div class="jr-scroll" id="journey">
+      <div class="jr-stage">
+        <div class="jr-map" id="jrMap">
+          <div class="jr-cam" id="jrCam"><img class="jr-base" id="jrBase" alt=""></div>
+          <svg class="jr-svg" id="jrSvg" aria-hidden="true"></svg>
+          <div class="jr-labels" id="jrLabels"></div>
+          <div class="jr-legend" id="jrLegend"></div>
+        </div>
+        <div class="jr-panel" id="jrPanel"></div>
+        <div class="jr-steps" id="jrSteps"></div>
       </div>
     </div>
   </section>
 
   <!-- GALLERY STRIP -->
-  <section class="strip" id="gallery" aria-label="gallery">
+  <section class="strip" id="gallery" data-stop="gallery" aria-label="gallery">
     <div class="strip-sticky">
       <div class="wrap sec-head"><span class="eyebrow reveal" data-i18n="gallery.kicker"></span><h2 class="display reveal" data-i18n-html="gallery.title"></h2></div>
       <div class="strip-track" id="strip"></div>
@@ -110,7 +107,7 @@
   </section>
 
   <!-- PREPARE -->
-  <section class="prepare" id="prepare">
+  <section class="prepare" id="prepare" data-stop="prepare">
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow reveal" data-i18n="prep.kicker"></span><h2 class="display reveal" data-i18n-html="prep.title"></h2></div>
       <div class="prep-grid" id="prepGrid"></div>
@@ -118,7 +115,7 @@
   </section>
 
   <!-- PRICES -->
-  <section class="prices" id="prices">
+  <section class="prices" id="prices" data-stop="prices">
     <div class="topo-bg"></div>
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow reveal" data-i18n="cmp.kicker"></span><h2 class="display reveal" data-i18n-html="cmp.title"></h2></div>
@@ -128,7 +125,7 @@
   </section>
 
   <!-- BOOK -->
-  <section class="book" id="book">
+  <section class="book" id="book" data-stop="book">
     <div class="book-media"><img src="assets/img/bottle-beach__bottle-viewpoint.jpg" alt="" loading="lazy"></div>
     <div class="book-shade"></div>
     <div class="book-inner wrap">
@@ -141,6 +138,10 @@
     </div>
   </section>
 </main>
+
+<!-- Global trail (fixed overlay, follows scroll) -->
+<svg class="trail" id="trail" aria-hidden="true"><defs><clipPath id="trailClip"><rect id="trailClipRect" x="0" y="0" width="100%" height="0"/></clipPath></defs><g id="trailG"></g></svg>
+<nav class="waybar" id="waybar" aria-label="progress"></nav>
 
 <footer class="foot">
   <div class="wrap foot-grid">
@@ -164,9 +165,11 @@
   <article class="drawer-panel" id="drawerPanel"></article>
 </div>
 
-<script src="js/content.js?v=202612160522"></script>
-<script src="js/credits.js?v=202612160522"></script>
-<script src="js/pins.js?v=202612160522"></script>
-<script src="js/site.js?v=202612160522"></script>
+<script src="js/content.js?v=202612160822"></script>
+<script src="js/credits.js?v=202612160822"></script>
+<script src="js/pins.js?v=202612160822"></script>
+<script src="js/journey.js?v=202612160822"></script>
+<script src="js/site.js?v=202612160822"></script>
+<script src="js/trail.js?v=202612160822"></script>
 </body>
 </html>
